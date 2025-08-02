@@ -855,9 +855,9 @@ export const getDemoUserProfiles = (): UserProfile[] => mockUserProfiles;
 
 // Demo mode utilities
 export const isDemo = (): boolean => {
-    return import.meta.env.VITE_DEMO_MODE === 'true' || 
+    return process.env.NEXT_PUBLIC_DEMO_MODE === 'true' || 
            localStorage.getItem('demo_mode') === 'true' ||
-           !import.meta.env.VITE_SUPABASE_URL;
+           !process.env.NEXT_PUBLIC_SUPABASE_URL;
 };
 
 export const setDemoMode = (enabled: boolean): void => {

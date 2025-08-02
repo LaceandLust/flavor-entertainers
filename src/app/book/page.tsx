@@ -30,8 +30,8 @@ const BookingPage = () => {
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      setFormData((prev) => ({ ...prev, idUpload: e.target.files[0] }));
+    if (e.target.files && e.target.files.length > 0) {
+      setFormData((prev) => ({ ...prev, idUpload: e.target.files![0] }));
     }
   };
 

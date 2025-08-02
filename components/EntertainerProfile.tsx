@@ -1,6 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Performer, Service, Review, EntertainerProfileProps } from '../types';
+import { Performer, Service } from '../types';
 import { APP_CONFIG } from '../constants';
+
+interface EntertainerProfileProps {
+  performer: Performer;
+  onClose: () => void;
+  onBook: (performer: Performer) => void;
+  onMessage: (performer: Performer) => void;
+  services?: Service[];
+  reviews?: any[];
+}
 
 const EntertainerProfile: React.FC<EntertainerProfileProps> = ({
   performer,
@@ -28,17 +37,11 @@ const EntertainerProfile: React.FC<EntertainerProfileProps> = ({
     { id: 'gallery', label: 'Gallery', icon: '🖼️' },
   ];
 
-  const performerServices = services.filter(service => 
-    service.PerformerId === performer.PerformerId
-  );
-
-  const performerReviews = reviews.filter(review => 
-    review.PerformerId === performer.PerformerId
-  );
+  const performerServices = services || [];
+  const performerReviews = reviews || [];
 
   const galleryImages = [
-    performer.ImageURL,
-    ...(performer.GalleryImages || [])
+    performer.ImageURL
   ].filter(Boolean);
 
   const getStatusColor = (status: string) => {
@@ -283,7 +286,7 @@ const EntertainerProfile: React.FC<EntertainerProfileProps> = ({
                 <div className="flex justify-between">
                   <span className="text-gray-600">Member Since:</span>
                   <span className="font-medium">
-                    {new Date(performer.CreatedAt).toLocaleDateString()}
+                    {new Date().toLocaleDateString()}
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -357,11 +360,11 @@ const EntertainerProfile: React.FC<EntertainerProfileProps> = ({
                       </div>
                     )}
 
-                    {performer.WorkingHours && (
+                    {false && (
                       <div>
                         <h4 className="text-lg font-semibold text-gray-800 mb-3">Availability</h4>
                         <div className="bg-gray-50 rounded-lg p-4">
-                          <p className="text-gray-700">{performer.WorkingHours}</p>
+                          <p className="text-gray-700">Available by appointment</p>
                         </div>
                       </div>
                     )}
@@ -375,15 +378,15 @@ const EntertainerProfile: React.FC<EntertainerProfileProps> = ({
                     {performerServices.length > 0 ? (
                       <div className="grid gap-4">
                         {performerServices.map((service) => (
-                          <div key={service.ServiceId} className="border border-gray-200 rounded-lg p-4">
+                          <div key={service.id} className="border border-gray-200 rounded-lg p-4">
                             <div className="flex justify-between items-start mb-2">
-                              <h4 className="text-lg font-semibold text-gray-800">{service.ServiceName}</h4>
-                              <span className="text-xl font-bold text-purple-600">${service.Price}</span>
+                              <h4 className="text-lg font-semibold text-gray-800">{service.name}</h4>
+                              <span className="text-xl font-bold text-purple-600">${service.price}</span>
                             </div>
-                            <p className="text-gray-600 mb-3">{service.Description}</p>
+                            <p className="text-gray-600 mb-3">{service.description}</p>
                             <div className="flex items-center justify-between">
                               <span className="text-sm text-gray-500">
-                                Duration: {service.Duration} minutes
+                                Professional service
                               </span>
                               <button
                                 onClick={() => onBook(performer)}

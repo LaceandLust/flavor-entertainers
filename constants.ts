@@ -3,18 +3,18 @@ export const APP_CONFIG = {
     name: 'Flavor Entertainers',
     version: '1.0.0',
     description: 'Premium entertainment booking platform',
-    url: import.meta.env.VITE_APP_URL || 'http://localhost:5173',
+    url: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
     supportEmail: 'support@flavorentertainers.com',
     adminEmail: 'admin@flavorentertainers.com',
 };
 
 // Feature Flags
 export const FEATURES = {
-    demoMode: import.meta.env.VITE_DEMO_MODE === 'true',
-    realtimeUpdates: import.meta.env.VITE_ENABLE_REALTIME !== 'false',
-    emailNotifications: import.meta.env.VITE_ENABLE_EMAIL_NOTIFICATIONS !== 'false',
-    smsNotifications: import.meta.env.VITE_ENABLE_SMS_NOTIFICATIONS !== 'false',
-    payidPayments: import.meta.env.VITE_PAYID_ENABLED !== 'false',
+    demoMode: process.env.NEXT_PUBLIC_DEMO_MODE === 'true',
+    realtimeUpdates: process.env.NEXT_PUBLIC_ENABLE_REALTIME !== 'false',
+    emailNotifications: process.env.NEXT_PUBLIC_ENABLE_EMAIL_NOTIFICATIONS !== 'false',
+    smsNotifications: process.env.NEXT_PUBLIC_ENABLE_SMS_NOTIFICATIONS !== 'false',
+    payidPayments: process.env.NEXT_PUBLIC_PAYID_ENABLED !== 'false',
     ageVerification: true,
     performerVerification: true,
     clientVetting: true,
@@ -25,12 +25,12 @@ export const FEATURES = {
 
 // PayID Configuration
 export const PAYID_CONFIG = {
-    enabled: import.meta.env.VITE_PAYID_ENABLED === 'true',
-    environment: import.meta.env.VITE_PAYID_ENVIRONMENT || 'sandbox',
-    merchantId: import.meta.env.VITE_PAYID_MERCHANT_ID || 'flavor_entertainers',
+    enabled: process.env.NEXT_PUBLIC_PAYID_ENABLED === 'true',
+    environment: process.env.NEXT_PUBLIC_PAYID_ENVIRONMENT || 'sandbox',
+    merchantId: process.env.NEXT_PUBLIC_PAYID_MERCHANT_ID || 'flavor_entertainers',
     currency: 'AUD',
     country: 'AU',
-    apiUrl: import.meta.env.VITE_PAYID_ENVIRONMENT === 'production' 
+    apiUrl: process.env.NEXT_PUBLIC_PAYID_ENVIRONMENT === 'production' 
         ? 'https://api.payid.com.au' 
         : 'https://api.sandbox.payid.com.au',
     webhookUrl: `${APP_CONFIG.url}/api/webhooks/payid`,
@@ -348,7 +348,7 @@ export const UI = {
 
 // API Configuration
 export const API = {
-    baseUrl: import.meta.env.VITE_API_URL || '/api',
+    baseUrl: process.env.NEXT_PUBLIC_API_URL || '/api',
     timeout: 30000, // 30 seconds
     retryAttempts: 3,
     retryDelay: 1000, // 1 second

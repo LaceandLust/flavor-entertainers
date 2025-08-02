@@ -30,7 +30,7 @@ const PerformerPage = async ({ params }: { params: { id: string } }) => {
         <div>
           <img src={performer.imageUrl} alt={performer.name} className="w-full h-auto rounded-lg shadow-lg" />
           <div className="grid grid-cols-2 gap-4 mt-4">
-            {performer.photos.map((photo, index) => (
+            {performer.photos.map((photo: string, index: number) => (
               <img key={index} src={photo} alt={`${performer.name} photo ${index + 1}`} className="w-full h-auto rounded-lg shadow-lg" />
             ))}
           </div>

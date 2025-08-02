@@ -144,7 +144,7 @@ const Header: React.FC<HeaderProps> = ({
                     {user.fullName ? user.fullName.charAt(0).toUpperCase() : user.email.charAt(0).toUpperCase()}
                   </div>
                   <span className="max-w-24 truncate">{user.fullName || user.email}</span>
-                  <span className="text-xs text-gray-400">({USER_ROLES[user.role].name})</span>
+                  <span className="text-xs text-gray-400">({USER_ROLES[user.role?.toUpperCase() as keyof typeof USER_ROLES]?.name || 'User'})</span>
                   <span className={isProfileMenuOpen ? 'rotate-180' : ''}>⌄</span>
                 </button>
 
@@ -153,7 +153,7 @@ const Header: React.FC<HeaderProps> = ({
                   <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
                     <div className="p-4 border-b border-gray-200">
                       <p className="font-medium text-gray-800">{user.fullName || user.email}</p>
-                      <p className="text-sm text-gray-500">{USER_ROLES[user.role].name}</p>
+                      <p className="text-sm text-gray-500">{USER_ROLES[user.role?.toUpperCase() as keyof typeof USER_ROLES]?.name || 'User'}</p>
                       {demoMode && (
                         <div className="mt-2 space-y-1">
                           <p className="text-xs text-gray-400">Demo Role Switching:</p>
@@ -171,7 +171,7 @@ const Header: React.FC<HeaderProps> = ({
                                     : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
                                 }`}
                               >
-                                {USER_ROLES[role].name}
+                                {USER_ROLES[role.toUpperCase() as keyof typeof USER_ROLES]?.name || role}
                               </button>
                             ))}
                           </div>
@@ -303,7 +303,7 @@ const Header: React.FC<HeaderProps> = ({
                   </div>
                   <div>
                     <p className="font-medium text-gray-800">{user.fullName || user.email}</p>
-                    <p className="text-sm text-gray-500">{USER_ROLES[user.role].name}</p>
+                    <p className="text-sm text-gray-500">{USER_ROLES[user.role?.toUpperCase() as keyof typeof USER_ROLES]?.name || 'User'}</p>
                   </div>
                 </div>
 

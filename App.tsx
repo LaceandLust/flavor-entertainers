@@ -90,8 +90,8 @@ function App() {
 
   // Local Storage Hooks
   const [ageVerified, setAgeVerified] = useLocalStorage('age_verified', false);
-  const [userPreferences, setUserPreferences] = useLocalStorage('user_preferences', {});
-  const [viewHistory, setViewHistory] = useLocalStorage('view_history', []);
+  const [userPreferences, setUserPreferences] = useLocalStorage<any>('user_preferences', {});
+  const [viewHistory, setViewHistory] = useLocalStorage<any[]>('view_history', []);
 
   // Notification System
   const { notifications, addNotification, removeNotification, clearAllNotifications } = useNotifications();
@@ -496,7 +496,7 @@ function App() {
       addNotification({
         type: 'info',
         title: 'Role Switched',
-        message: `Now viewing as: ${USER_ROLES[newRole].name}`,
+        message: `Now viewing as: ${USER_ROLES[newRole.toUpperCase() as keyof typeof USER_ROLES].name}`,
       });
     }
   }, [appState.demoMode, addNotification]);

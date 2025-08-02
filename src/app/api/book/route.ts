@@ -23,7 +23,7 @@ function sanitizeInput(input: string): string {
 }
 
 export async function POST(req: NextRequest) {
-  const ip = req.ip || '127.0.0.1'; // Fallback for local development
+  const ip = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || '127.0.0.1'; // Fallback for local development
 
   // Rate limiting logic
   const now = Date.now();
