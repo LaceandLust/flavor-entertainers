@@ -21,9 +21,10 @@ async function getBookingDetails(supabase: any, bookingId: string) {
   return data;
 }
 
-export default async function PaymentPage({ params }: { params: { id: string } }) {
+export default async function PaymentPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const supabase = createServerComponentClient({ cookies });
-  const booking = await getBookingDetails(supabase, params.id);
+  const booking = await getBookingDetails(supabase, id);
 
   if (!booking) {
     notFound();

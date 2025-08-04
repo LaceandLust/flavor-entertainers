@@ -1,6 +1,9 @@
+import './globals.css'
+import AgeGateWrapper from '../components/AgeGateWrapper'
+
 export const metadata = {
-  title: 'FLAVOR Entertainers - Premium Adult Entertainment Perth',
-  description: 'Premium adult entertainment platform for Perth, Western Australia'
+  title: '🍑 Flavor Entertainers - Premium Adult Entertainment (18+)',
+  description: 'Professional adult entertainment booking platform across Australia. Must be 18+ to access.'
 }
 
 export default function RootLayout({
@@ -10,8 +13,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-primary text-primary-foreground">
-        {children}
+      <body>
+        <AgeGateWrapper>
+          {children}
+        </AgeGateWrapper>
       </body>
     </html>
   )

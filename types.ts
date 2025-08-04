@@ -72,7 +72,7 @@ export interface Performer {
     HourlyRate: number;
     WhatsApp: string;
     Status: PerformerStatus;
-    ImageURL: string;
+    image_url: string;
     Rating: number;
     Bio: string;
     LastUpdated: string;

@@ -1,13 +1,19 @@
 export interface Service {
   id: string
-  category: 'waitressing' | 'strip_show'
+  category: 'waitressing' | 'strip_show' | 'specialty'
   name: string
   description: string
   rate: number
-  unit: 'per_hour' | 'flat_rate'
-  minDuration: string
-  bookingNotes?: string
+  unit: 'hour' | 'flat'
+  duration?: number
+  minDuration?: number
+  notes?: string
   isExplicit?: boolean
+}
+
+export interface ServiceCategory {
+  category: string;
+  services: Service[];
 }
 
 export const services: Service[] = [
@@ -17,30 +23,30 @@ export const services: Service[] = [
     category: 'waitressing',
     name: 'Lingerie Waitress',
     description: 'Elegant and flirty. Serves drinks in sexy lingerie.',
-    rate: 11000, // $110 in cents
-    unit: 'per_hour',
-    minDuration: '1 hr',
-    bookingNotes: 'Private events only'
+    rate: 110,
+    unit: 'hour',
+    minDuration: 1,
+    notes: 'Private events only'
   },
   {
     id: 'topless_waitress',
     category: 'waitressing',
     name: 'Topless Waitress',
     description: 'Topless service for fun and cheeky vibes.',
-    rate: 16000, // $160 in cents
-    unit: 'per_hour',
-    minDuration: '1 hr',
-    bookingNotes: 'Private events only'
+    rate: 160,
+    unit: 'hour',
+    minDuration: 1,
+    notes: 'Private events only'
   },
   {
     id: 'nude_waitress',
     category: 'waitressing',
     name: 'Nude Waitress',
     description: 'Bold full nude service. Great for wild private parties.',
-    rate: 26000, // $260 in cents
-    unit: 'per_hour',
-    minDuration: '1 hr',
-    bookingNotes: 'Private events only'
+    rate: 260,
+    unit: 'hour',
+    minDuration: 1,
+    notes: 'Private events only'
   },
   
   // Strip Show Services
@@ -49,96 +55,132 @@ export const services: Service[] = [
     category: 'strip_show',
     name: 'Hot Cream Show',
     description: 'Flirty strip ending with whipped cream play.',
-    rate: 38000, // $380 in cents
-    unit: 'flat_rate',
-    minDuration: '~10 mins',
-    bookingNotes: 'Includes cream + strip'
+    rate: 380,
+    unit: 'flat',
+    duration: 10,
+    notes: 'Includes cream + strip'
   },
   {
     id: 'pearl_show',
     category: 'strip_show',
     name: 'Pearl Show',
     description: 'G-string strip with classic pearl finish.',
-    rate: 50000, // $500 in cents
-    unit: 'flat_rate',
-    minDuration: '~15 mins'
+    rate: 500,
+    unit: 'flat',
+    duration: 15,
+    notes: ''
   },
   {
     id: 'toy_show',
     category: 'strip_show',
     name: 'Toy Show',
     description: 'Full nude strip with toy performance.',
-    rate: 55000, // $550 in cents
-    unit: 'flat_rate',
-    minDuration: '~15 mins'
+    rate: 550,
+    unit: 'flat',
+    duration: 15,
+    notes: ''
   },
   {
     id: 'pearls_vibe_cream',
     category: 'strip_show',
     name: 'Pearls, Vibe + Cream',
     description: 'All-in-one show with cream, pearls, and toy play.',
-    rate: 65000, // $650 in cents
-    unit: 'flat_rate',
-    minDuration: '~20 mins'
+    rate: 650,
+    unit: 'flat',
+    duration: 20,
+    notes: ''
   },
   {
     id: 'works_fruit',
     category: 'strip_show',
     name: 'Works + Fruit',
-    description: 'Full deluxe show including cream, fruit, pearls, and toys.',
-    rate: 65000, // $650 in cents
-    unit: 'flat_rate',
-    minDuration: '~20 mins'
+    description: 'Full XXX combo show with fruit play.',
+    rate: 700,
+    unit: 'flat',
+    duration: 20,
+    notes: 'Includes fruit and toy use'
   },
   {
-    id: 'deluxe_works',
+    id: 'greek_show',
     category: 'strip_show',
-    name: 'Deluxe Works Show',
-    description: 'Full strip with squirting, toys, and body play.',
-    rate: 70000, // $700 in cents
-    unit: 'flat_rate',
-    minDuration: '~20 mins'
+    name: 'Greek Show',
+    description: 'Explicit 40-minute show including Greek (anal). High-intensity, premium performance.',
+    rate: 900,
+    unit: 'flat',
+    duration: 40,
+    notes: 'Performer consent required. Must be booked in advance.',
+    isExplicit: true
   },
+
+  // Specialty Services
   {
-    id: 'fisting_squirting',
-    category: 'strip_show',
-    name: 'Fisting Squirting',
-    description: 'Extreme adult show including fisting and squirting.',
-    rate: 75000, // $750 in cents
-    unit: 'flat_rate',
-    minDuration: '~20 mins',
-    bookingNotes: 'Adults-only, explicit',
+    id: 'dom_show',
+    category: 'specialty',
+    name: 'Dom Show',
+    description: 'Dominatrix-style performance with verbal degradation.',
+    rate: 600,
+    unit: 'flat',
+    duration: 15,
+    notes: 'Props must be confirmed in advance',
     isExplicit: true
   },
   {
-    id: 'works_greek',
-    category: 'strip_show',
-    name: 'Works + Greek Show',
-    description: 'Deluxe show plus full "Greek" toy play.',
-    rate: 85000, // $850 in cents
-    unit: 'flat_rate',
-    minDuration: '~20 mins',
-    bookingNotes: 'Adults-only, explicit',
-    isExplicit: true
-  },
-  {
-    id: 'absolute_works',
-    category: 'strip_show',
-    name: 'The Absolute Works',
-    description: 'Everything included: toys, cream, pearls, squirting, and Greek.',
-    rate: 100000, // $1000 in cents
-    unit: 'flat_rate',
-    minDuration: '~25 mins',
-    bookingNotes: 'Premium XXX show',
+    id: 'bdsm_duo',
+    category: 'specialty',
+    name: 'BDSM Duo',
+    description: 'Two-performer BDSM performance with themed gear.',
+    rate: 800,
+    unit: 'flat',
+    duration: 20,
+    notes: 'Subject to performer availability',
     isExplicit: true
   }
-]
+];
 
-export const getServicesByCategory = (category: 'waitressing' | 'strip_show') => {
+export const allServices: ServiceCategory[] = [
+  {
+    category: "Waitressing",
+    services: services.filter(s => s.category === 'waitressing')
+  },
+  {
+    category: "Strip Shows",
+    services: services.filter(s => s.category === 'strip_show')
+  },
+  {
+    category: "Specialty Services",
+    services: services.filter(s => s.category === 'specialty')
+  }
+];
+
+// Helper functions
+export const getServicesByCategory = (category: 'waitressing' | 'strip_show' | 'specialty') => {
   return services.filter(service => service.category === category)
 }
 
-export const formatPrice = (priceInCents: number, unit: 'per_hour' | 'flat_rate') => {
-  const price = (priceInCents / 100).toFixed(0)
-  return unit === 'per_hour' ? `$${price}/hr` : `$${price}`
+export function getAllServiceNames(): string[] {
+  return services.map(service => service.name);
+}
+
+export function getServiceByName(serviceName: string): Service | undefined {
+  return services.find(s => s.name === serviceName);
+}
+
+export function getServiceById(serviceId: string): Service | undefined {
+  return services.find(s => s.id === serviceId);
+}
+
+export function formatServicePrice(service: Service): string {
+  if (service.unit === "hour") {
+    return `$${service.rate}/hour`;
+  } else {
+    return `$${service.rate}${service.duration ? ` (${service.duration} min)` : ''}`;
+  }
+}
+
+export function getServiceCategories(): string[] {
+  return allServices.map(cat => cat.category);
+}
+
+export const formatPrice = (price: number, unit: 'hour' | 'flat') => {
+  return unit === 'hour' ? `$${price}/hr` : `$${price}`;
 }

@@ -74,7 +74,7 @@ const EntertainerCard: React.FC<EntertainerCardProps> = ({
           <div className="relative w-16 h-16 flex-shrink-0">
             {!imageError ? (
               <img
-                src={performer.ImageURL}
+                src={performer.image_url}
                 alt={performer.Name}
                 className={`w-full h-full object-cover rounded-full transition-opacity duration-300 ${
                   imageLoaded ? 'opacity-100' : 'opacity-0'
@@ -134,7 +134,7 @@ const EntertainerCard: React.FC<EntertainerCardProps> = ({
       <div className="relative h-64 overflow-hidden">
         {!imageError ? (
           <img
-            src={performer.ImageURL}
+            src={performer.image_url}
             alt={performer.Name}
             className={`w-full h-full object-cover transition-all duration-300 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'

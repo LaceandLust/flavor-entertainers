@@ -29,12 +29,8 @@ export default async function DashboardPage() {
     <div className="container mx-auto px-4 py-8">
       {role === 'admin' ? (
         <AdminDashboard 
-          user={session.user}
-          bookings={[]}
-          performers={[]}
-          vettingApplications={[]}
-          onUpdateBooking={() => {}}
-          onUpdatePerformer={() => {}}
+          adminId={session.user.id}
+          adminName={session.user.email || 'Admin'}
         />
       ) : (
         <PerformerDashboard 

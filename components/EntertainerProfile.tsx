@@ -41,7 +41,7 @@ const EntertainerProfile: React.FC<EntertainerProfileProps> = ({
   const performerReviews = reviews || [];
 
   const galleryImages = [
-    performer.ImageURL
+    performer.image_url
   ].filter(Boolean);
 
   const getStatusColor = (status: string) => {

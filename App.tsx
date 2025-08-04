@@ -722,12 +722,8 @@ function App() {
           {/* Admin Dashboard */}
           {appState.currentView === 'admin_dashboard' && appState.user?.role === UserRole.ADMIN && (
             <AdminDashboard
-              user={appState.user}
-              bookings={appState.bookings}
-              performers={appState.performers}
-              vettingApplications={appState.vettingApplications}
-              onUpdateBooking={handleBookingStatusUpdate}
-              onUpdatePerformer={handlePerformerStatusUpdate}
+              adminId={appState.user.id}
+              adminName={appState.user.fullName}
             />
           )}
 

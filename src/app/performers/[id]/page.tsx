@@ -17,8 +17,9 @@ async function getPerformer(id: string) {
   return data;
 }
 
-const PerformerPage = async ({ params }: { params: { id: string } }) => {
-  const performer = await getPerformer(params.id);
+const PerformerPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const { id } = await params;
+  const performer = await getPerformer(id);
 
   if (!performer) {
     notFound();
